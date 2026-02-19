@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.A.O. Sentry Matrix | Feb 19</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-neutral: #f9f8f6;
+            --stone-900: #1c1917;
+            --teal-600: #0d9488;
+            --rose-600: #e11d48;
+            --amber-600: #d97706;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-neutral);
+            color: var(--stone-900);
+        }
+
+        .dna-dragon {
+            border-left: 4px solid var(--teal-600);
+        }
+
+        .dna-void {
+            border-left: 4px solid var(--rose-600);
+        }
+
+        .dna-titan {
+            border-left: 4px solid var(--amber-600);
+        }
+
+        .dna-kraken {
+            border-left: 4px solid #8b5cf6;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: white;
+            border: 1px solid #e7e5e4;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .ticker-row:hover {
+            background-color: #f5f5f4;
+        }
+    </style>
+</head>
+
+<body class="antialiased pb-20">
+
+    <!-- Chosen Palette: Alabaster & Onyx (Minimalist professional with semantic color accents for DNA) -->
+    <!-- Application Structure Plan: 
+    1. Executive Header: Real-time clock and mission status (Feb 19 Adherence Siege).
+    2. The Substrate Matrix: An interactive table replacing the raw CSV for readability.
+    3. The Wind vs. Earth Chart: A visual mapping of DEX/GEX to see the "Void" and "Dragon" clusters.
+    4. Integration Tools: Copy-to-clipboard for Sheets and the 'Five Gates' adherence audit.
+    Rationale: The user specifically struggled with CSV legibility. This SPA centralizes the 07:30 AM data into a readable grid while reinforcing the 'Owl's' analytical mindset. -->
+    <!-- Visualization & Content Choices: 
+    - Matrix Grid: Structured HTML table with Tailwind for clarity.
+    - DNA Tags: Categorical color-coding (Dragon=Teal, Void=Red, Titan=Amber).
+    - Scatter Plot: Chart.js mapping DEX (X-axis) vs GEX (Y-axis) to identify the quadrant.
+    - Interaction: Filter by DNA type to focus on specific regimes.
+    - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-xl font-bold tracking-tighter uppercase text-stone-900">Sentry <span
+                        class="text-teal-600">Matrix</span></span>
+                <span class="text-xs font-mono bg-stone-100 px-2 py-1 rounded text-stone-500">FEB 19 v1.0</span>
+            </div>
+            <div class="flex items-center space-x-6 text-xs font-mono">
+                <div class="text-right">
+                    <div class="text-stone-400">MISSION</div>
+                    <div class="text-stone-900 font-bold">ADHERENCE SIEGE: DAY 01</div>
+                </div>
+                <div class="h-8 w-px bg-stone-200"></div>
+                <div id="live-clock" class="text-stone-900 font-bold">07:30:00 AM</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        <!-- INTRO SECTION -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold text-stone-900">07:30 AM Pre-Market Architecture</h2>
+            <p class="text-stone-500 mt-2 max-w-3xl">
+                The liquidity profile for Feb 19 shows a significant index fracture. While individual names like NVDA
+                and AAPL maintain Dragon status, the broad indices have entered the **Void**. Use the matrix below to
+                audit the structural floors (HVL) and magnets (DM) before the 9:45 AM sync.
+            </p>
+        </section>
+
+        <!-- MATRIX TABLE -->
+        <section class="mb-12">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex space-x-2">
+                    <button onclick="filterMatrix('all')"
+                        class="px-3 py-1 rounded-full text-xs font-bold bg-stone-900 text-white">All</button>
+                    <button onclick="filterMatrix('Dragon')"
+                        class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600 hover:border-teal-600">Dragons</button>
+                    <button onclick="filterMatrix('Void')"
+                        class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600 hover:border-rose-600">Voids</button>
+                    <button onclick="filterMatrix('Titan')"
+                        class="px-3 py-1 rounded-full text-xs font-bold bg-white border border-stone-200 text-stone-600 hover:border-amber-600">Titans</button>
+                </div>
+                <button onclick="copyCSV()" class="text-xs font-bold text-teal-600 hover:underline">Copy CSV for
+                    Sheets</button>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[1000px]">
+                    <thead>
+                        <tr
+                            class="bg-stone-50 border-b border-stone-200 text-[10px] uppercase tracking-widest font-bold text-stone-400">
+                            <th class="px-6 py-4">Ticker</th>
+                            <th class="px-6 py-4">DNA</th>
+                            <th class="px-6 py-4">Regime</th>
+                            <th class="px-6 py-4 text-right">1D DEX Δ</th>
+                            <th class="px-6 py-4 text-right">1D GEX Δ</th>
+                            <th class="px-6 py-4">Spot</th>
+                            <th class="px-6 py-4">HVL / CR / PS</th>
+                            <th class="px-6 py-4">Magnet (DM)</th>
+                            <th class="px-6 py-4">Tactical Plan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrix-body" class="text-sm divide-y divide-stone-100">
+                        <!-- Data Injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CHARTING SECTION -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <div class="lg:col-span-2 glass-card p-8 rounded-3xl">
+                <h3 class="text-lg font-bold mb-6">Substrate Visualizer: Wind vs. Earth</h3>
+                <div class="chart-container">
+                    <canvas id="substrateChart"></canvas>
+                </div>
+                <div class="mt-4 flex justify-center space-x-8 text-[10px] uppercase font-bold text-stone-400">
+                    <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-rose-600 mr-2"></span> Void
+                        Zone</span>
+                    <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-teal-600 mr-2"></span> Dragon
+                        Zone</span>
+                    <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-amber-600 mr-2"></span> Titan
+                        Zone</span>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl bg-stone-900 text-stone-100">
+                <h3 class="text-lg font-bold mb-4 uppercase text-teal-400 tracking-tighter">Sentry's Summary</h3>
+                <div class="space-y-6 text-sm">
+                    <div class="border-l-2 border-rose-600 pl-4">
+                        <h4 class="font-bold text-rose-400">Index Fracture</h4>
+                        <p class="opacity-70 mt-1">SPY and QQQ have both flipped to Void states. Below 685 (SPY) and 606
+                            (QQQ), the magnetic pull to the 680/600 Put Walls is maximum.</p>
+                    </div>
+                    <div class="border-l-2 border-teal-600 pl-4">
+                        <h4 class="font-bold text-teal-400">Resilient Defense</h4>
+                        <p class="opacity-70 mt-1">NVDA and AAPL are acting as "Safe Refuges." If they hold their HVL
+                            floors, they remain valid Long candidates despite the index noise.</p>
+                    </div>
+                    <div class="border-l-2 border-amber-600 pl-4">
+                        <h4 class="font-bold text-amber-400">Titan Slippage</h4>
+                        <p class="opacity-70 mt-1">AVGO and META are "Slippery." The MOM is strong but structure is
+                            brittle. Tight stops required at the 10AM open.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="fixed bottom-0 w-full bg-white border-t border-stone-200 p-4 z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between text-xs">
+            <div class="flex items-center space-x-4">
+                <span class="font-bold uppercase text-stone-400 tracking-widest">Active Watch:</span>
+                <span class="font-mono text-stone-900">PLTR (Kraken Churn) | AMD (Abyss Rejection)</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-stone-400 italic">Day 01 of the Adherence Challenge</span>
+                <div class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- RAW DATA ---
+        const matrixData = [
+            { ticker: 'SPY', dna: 'Void', regime: 'Negative Transition', dex: -874.88, gex: -60.18, spot: '685.30', hvl: '685.0 / 690.0 / 680.0', dm: '680.0', plan: 'Below HVL. Gravity Snap. Target 680 PS if 685 reclaim fails.' },
+            { ticker: 'QQQ', dna: 'Void', regime: 'Negative Transition', dex: -1120.00, gex: -108.36, spot: '604.19', hvl: '606.0 / 610.0 / 600.0', dm: '600.0', plan: 'Heavy Void. Below 606 HVL. High acceleration risk toward 600 PS.' },
+            { ticker: 'NVDA', dna: 'Dragon', regime: 'Positive Gamma', dex: -373.70, gex: -5.60, spot: '187.61', hvl: '185.0 / 190.0 / 175.0', dm: '190.0', plan: 'Resilient Dragon. Holding 185 HVL. Target 190 CR on 10AM hold.' },
+            { ticker: 'AVGO', dna: 'Titan', regime: 'Positive Transition', dex: 21.03, gex: -2.80, spot: '331.75', hvl: '330.0 / 340.0 / 305.0', dm: '340.0', plan: 'Violent Breakout. Above 330 HVL. Momentum to 340.' },
+            { ticker: 'TSLA', dna: 'Void', regime: 'Negative Gamma', dex: -16.82, gex: -11.63, spot: '408.55', hvl: '410.0 / 425.0 / 400.0', dm: '400.0', plan: 'Waterfall Risk. Below 410 HVL. No structural floor until 400 PS.' },
+            { ticker: 'PLTR', dna: 'Kraken', regime: 'Positive Gamma', dex: -415.85, gex: -37.98, spot: '134.09', hvl: '130.0 / 135.0 / 120.0', dm: '130.0', plan: 'Deceptive Churn. Below 135 CR. Drift to 130 HVL floor.' },
+            { ticker: 'META', dna: 'Titan', regime: 'Negative Squeeze', dex: 403.85, gex: 7.66, spot: '639.98', hvl: '647.5 / 650.0 / 640.0', dm: '647.5', plan: 'Slippery Strength. Needs 647.5 HVL reclaim for 10AM entry.' },
+            { ticker: 'AMD', dna: 'Void', regime: 'Negative Gamma', dex: 234.98, gex: 15.45, spot: '200.44', hvl: '205.0 / 215.0 / 187.5', dm: '187.5', plan: 'The Abyss. Rejection at 200/205 confirms snap to 187.5 Magnet.' },
+            { ticker: 'AAPL', dna: 'Dragon', regime: 'Positive Gamma', dex: -255.23, gex: -15.63, spot: '263.14', hvl: '252.5 / 265.0 / 245.0', dm: '265.0', plan: 'Safe Refuge. Strong DEX/GEX. 10AM hold > 263 targets 265.' },
+            { ticker: 'AMZN', dna: 'Kraken', regime: 'Positive Gamma', dex: -77.12, gex: -9.93, spot: '204.40', hvl: '200.0 / 207.5 / 200.0', dm: '207.5', plan: 'Distribution. Above 200 HVL but DEX is red. Target 207.5 CR.' }
+        ];
+
+        // --- UI LOGIC ---
+        function populateMatrix(filter = 'all') {
+            const body = document.getElementById('matrix-body');
+            body.innerHTML = '';
+
+            const filtered = filter === 'all' ? matrixData : matrixData.filter(d => d.dna === filter);
+
+            filtered.forEach(item => {
+                const dnaClass = `dna-${item.dna.toLowerCase()}`;
+                const row = document.createElement('tr');
+                row.className = `ticker-row ${dnaClass} transition-colors`;
+                row.innerHTML = `
+                <td class="px-6 py-4 font-bold text-stone-900">${item.ticker}</td>
+                <td class="px-6 py-4">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${getDNAColor(item.dna)}">${item.dna}</span>
+                </td>
+                <td class="px-6 py-4 text-xs font-medium text-stone-500">${item.regime}</td>
+                <td class="px-6 py-4 text-right font-mono text-xs ${item.dex < 0 ? 'text-rose-600' : 'text-teal-600'}">${item.dex.toFixed(2)}M</td>
+                <td class="px-6 py-4 text-right font-mono text-xs ${item.gex < 0 ? 'text-rose-600' : 'text-teal-600'}">${item.gex.toFixed(2)}M</td>
+                <td class="px-6 py-4 font-bold text-stone-900">${item.spot}</td>
+                <td class="px-6 py-4 text-[10px] text-stone-400 leading-tight">${item.hvl}</td>
+                <td class="px-6 py-4 font-bold text-teal-700">${item.dm}</td>
+                <td class="px-6 py-4 text-xs text-stone-600 max-w-xs leading-relaxed">${item.plan}</td>
+            `;
+                body.appendChild(row);
+            });
+        }
+
+        function getDNAColor(dna) {
+            switch (dna) {
+                case 'Dragon': return 'bg-teal-50 text-teal-700';
+                case 'Void': return 'bg-rose-50 text-rose-700';
+                case 'Titan': return 'bg-amber-50 text-amber-700';
+                case 'Kraken': return 'bg-purple-50 text-purple-700';
+                default: return 'bg-stone-50 text-stone-700';
+            }
+        }
+
+        function filterMatrix(type) {
+            populateMatrix(type);
+            // Highlight active filter button logic here...
+        }
+
+        function copyCSV() {
+            const header = "Ticker,DNA,Regime,1D DEX Change,1D GEX Change,Spot,HVL / CR / PS,DM (Magnet),Plan for Day\n";
+            const rows = matrixData.map(d => `${d.ticker},${d.dna},${d.regime},${d.dex},${d.gex},${d.spot},"${d.hvl}",${d.dm},"${d.plan}"`).join('\n');
+            const fullCSV = header + rows;
+
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = fullCSV;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            // Show subtle feedback message
+            const btn = event.target;
+            const original = btn.innerText;
+            btn.innerText = "Copied!";
+            setTimeout(() => btn.innerText = original, 2000);
+        }
+
+        // --- CHARTING ---
+        let substrateChart;
+        function initChart() {
+            const ctx = document.getElementById('substrateChart').getContext('2d');
+
+            const datasets = matrixData.map(d => ({
+                label: d.ticker,
+                data: [{ x: d.dex, y: d.gex }],
+                backgroundColor: d.dna === 'Dragon' ? '#0d9488' : (d.dna === 'Void' ? '#e11d48' : '#d97706'),
+                pointRadius: 8,
+                pointHoverRadius: 12
+            }));
+
+            substrateChart = new Chart(ctx, {
+                type: 'scatter',
+                data: { datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `${ctx.dataset.label}: Wind ${ctx.raw.x}M | Earth ${ctx.raw.y}M`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'WIND (1D DEX Δ)', color: '#a8a29e', font: { size: 10, weight: 'bold' } },
+                            grid: { color: '#f5f5f4' }
+                        },
+                        y: {
+                            title: { display: true, text: 'EARTH (1D GEX Δ)', color: '#a8a29e', font: { size: 10, weight: 'bold' } },
+                            grid: { color: '#f5f5f4' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- RUN ---
+        window.onload = () => {
+            populateMatrix();
+            initChart();
+            setInterval(() => {
+                document.getElementById('live-clock').innerText = new Date().toLocaleTimeString();
+            }, 1000);
+        };
+
+    </script>
+</body>
+
+</html>
