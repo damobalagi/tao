@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.A.O. SENTRY COMMAND | The Forge</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'void-black': '#0a0a0a',
+                        'void-gray': '#121212',
+                        'neon-green': '#00ff41',
+                        'neon-red': '#ff003c',
+                        'neon-amber': '#ffb700',
+                        'neon-blue': '#00f7ff',
+                        'phoenix': '#10b981', // Green
+                        'titan': '#f59e0b',   // Orange/Gold
+                        'kraken': '#8b5cf6',  // Purple
+                        'void': '#ef4444',    // Red
+                    },
+                    fontFamily: {
+                        mono: ['Courier New', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .glass-panel {
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .crt-flicker {
+            animation: flicker 4s infinite;
+        }
+
+        @keyframes flicker {
+            0% {
+                opacity: 0.97;
+            }
+
+            5% {
+                opacity: 1;
+            }
+
+            10% {
+                opacity: 0.95;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.98;
+            }
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-void-black text-gray-300 font-sans antialiased overflow-x-hidden selection:bg-neon-green selection:text-black">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 glass-panel border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-eye text-neon-green text-2xl mr-3"></i>
+                    <span class="text-xl font-bold tracking-widest text-white">T.A.O. <span
+                            class="text-neon-green">SENTRY</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="switchTab('dashboard')"
+                            class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-white hover:text-neon-green transition-colors active-tab"
+                            id="btn-dashboard">Dashboard</button>
+                        <button onclick="switchTab('dna')"
+                            class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-400 hover:text-neon-green transition-colors"
+                            id="btn-dna">DNA & Regimes</button>
+                        <button onclick="switchTab('playbook')"
+                            class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-400 hover:text-neon-green transition-colors"
+                            id="btn-playbook">Playbook</button>
+                        <button onclick="switchTab('execution')"
+                            class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-400 hover:text-neon-green transition-colors"
+                            id="btn-execution">The Forge</button>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-xs text-right">
+                        <div class="text-neon-green font-mono" id="clock">00:00:00</div>
+                        <div class="text-gray-500 font-mono">Cary, NC</div>
+                    </div>
+                    <div
+                        class="h-8 w-8 rounded-full bg-gray-800 flex items-center justify-center border border-neon-green">
+                        <i class="fa-solid fa-user-astronaut text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="pt-20 pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen">
+
+        <!-- SECTION: DASHBOARD (THE SENTRY MAP) -->
+        <div id="dashboard" class="tab-content fade-in">
+            <!-- Account Header -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="glass-panel p-4 rounded-lg border-l-4 border-neon-green">
+                    <div class="text-gray-400 text-xs uppercase tracking-wider">Account Balance</div>
+                    <div class="text-2xl font-bold text-white mt-1">$81,238.13</div>
+                    <div class="text-xs text-neon-green mt-1"><i class="fa-solid fa-arrow-up"></i> Phase 1 Complete
+                    </div>
+                </div>
+                <div class="glass-panel p-4 rounded-lg border-l-4 border-neon-blue">
+                    <div class="text-gray-400 text-xs uppercase tracking-wider">Daily Target</div>
+                    <div class="text-2xl font-bold text-white mt-1">$1,212.00</div>
+                    <div class="text-xs text-blue-400 mt-1">To Hit $120k by Mar 30</div>
+                </div>
+                <div class="glass-panel p-4 rounded-lg border-l-4 border-neon-red">
+                    <div class="text-gray-400 text-xs uppercase tracking-wider">Daily Max Loss</div>
+                    <div class="text-2xl font-bold text-white mt-1">$300.00</div>
+                    <div class="text-xs text-red-400 mt-1">"The Tuition Limit"</div>
+                </div>
+                <div class="glass-panel p-4 rounded-lg border-l-4 border-neon-amber">
+                    <div class="text-gray-400 text-xs uppercase tracking-wider">Market Regime</div>
+                    <div class="text-2xl font-bold text-white mt-1">MIXED</div>
+                    <div class="text-xs text-amber-400 mt-1">Check DNA Diamonds</div>
+                </div>
+            </div>
+
+            <!-- Intro Text -->
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-white mb-2">The Sentry Map</h2>
+                <p class="text-gray-400 text-sm">Real-time audit of the 10 Core Tickers. Identifies Substrate DNA,
+                    Structural Gates, and authorized Tactical Manifestations.</p>
+            </div>
+
+            <!-- The Matrix Table -->
+            <div class="glass-panel rounded-xl overflow-hidden shadow-2xl mb-8">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-left text-sm whitespace-nowrap">
+                        <thead class="bg-gray-800 text-gray-200 font-mono uppercase text-xs">
+                            <tr>
+                                <th class="px-6 py-4">Ticker</th>
+                                <th class="px-6 py-4">DNA <span class="text-xs text-gray-500">(DEX|GEX)</span></th>
+                                <th class="px-6 py-4">Archetype</th>
+                                <th class="px-6 py-4">Regime</th>
+                                <th class="px-6 py-4">Magnet (DM)</th>
+                                <th class="px-6 py-4">Iron Gates (HVL)</th>
+                                <th class="px-6 py-4">Sentry's Plan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800 text-gray-300 font-mono" id="ticker-table-body">
+                            <!-- JS Will Populate This -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 6-Week Progress -->
+                <div class="glass-panel p-6 rounded-xl">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center">
+                        <i class="fa-solid fa-mountain text-neon-green mr-2"></i> The $120k Forge Progress
+                    </h3>
+                    <div class="relative pt-1">
+                        <div class="flex mb-2 items-center justify-between">
+                            <div>
+                                <span
+                                    class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-neon-green bg-gray-800">
+                                    Current: $81.2k
+                                </span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs font-semibold inline-block text-neon-green">
+                                    Target: $120k
+                                </span>
+                            </div>
+                        </div>
+                        <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-gray-800">
+                            <div style="width: 67%"
+                                class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-neon-green">
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400">Remaining Gap: <span class="text-white">$38,762</span>. Days
+                            Remaining: <span class="text-white">32</span>.</p>
+                    </div>
+                </div>
+
+                <!-- Alerts Console -->
+                <div class="glass-panel p-6 rounded-xl">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center">
+                        <i class="fa-solid fa-bell text-neon-red mr-2"></i> Active Sentry Alerts
+                    </h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center justify-between border-b border-gray-800 pb-2">
+                            <span><span class="text-neon-blue">[INTEL]</span> PLTR $135.00 Gate Hold</span>
+                            <span class="text-gray-500">Active</span>
+                        </li>
+                        <li class="flex items-center justify-between border-b border-gray-800 pb-2">
+                            <span><span class="text-neon-red">[COMMAND]</span> AMD 187.50 Magnet</span>
+                            <span class="text-gray-500">Active</span>
+                        </li>
+                        <li class="flex items-center justify-between border-b border-gray-800 pb-2">
+                            <span><span class="text-neon-amber">[SENTRY]</span> SPX 6874 HVL Reclaim</span>
+                            <span class="text-gray-500">Active</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: DNA ENGINE (CALCULATOR) -->
+        <div id="dna" class="tab-content hidden fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Inputs -->
+                <div class="glass-panel p-6 rounded-xl lg:col-span-1">
+                    <h3 class="text-xl font-bold text-white mb-4">DNA Diagnostics</h3>
+                    <p class="text-sm text-gray-400 mb-6">Input the 1D Net GEX and Net DEX changes to determine the
+                        Atmospheric DNA.</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 mb-1">Net DEX (Directional Fuel)</label>
+                            <select id="dex-input"
+                                class="w-full bg-gray-800 text-white border border-gray-700 rounded p-2 focus:border-neon-green focus:outline-none"
+                                onchange="calculateDNA()">
+                                <option value="green">Green (Positive)</option>
+                                <option value="red">Red (Negative)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 mb-1">Net GEX (Structural
+                                Shield)</label>
+                            <select id="gex-input"
+                                class="w-full bg-gray-800 text-white border border-gray-700 rounded p-2 focus:border-neon-green focus:outline-none"
+                                onchange="calculateDNA()">
+                                <option value="green">Green (Positive)</option>
+                                <option value="red">Red (Negative)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 mb-1">DEX Intensity ($M)</label>
+                            <input type="number" id="dex-intensity" placeholder="e.g. 200"
+                                class="w-full bg-gray-800 text-white border border-gray-700 rounded p-2 focus:border-neon-green focus:outline-none"
+                                oninput="calculateDNA()">
+                        </div>
+                    </div>
+
+                    <div id="dna-result"
+                        class="mt-8 p-4 rounded-lg bg-gray-800 border border-gray-700 text-center hidden">
+                        <div class="text-4xl mb-2" id="dna-icon"></div>
+                        <h4 class="text-2xl font-bold text-white" id="dna-name"></h4>
+                        <p class="text-sm text-gray-400 mt-2" id="dna-desc"></p>
+                        <div class="mt-4 text-xs font-mono px-2 py-1 rounded bg-black text-neon-green inline-block"
+                            id="dna-command"></div>
+                    </div>
+                </div>
+
+                <!-- Visual Chart -->
+                <div class="glass-panel p-6 rounded-xl lg:col-span-2 flex flex-col">
+                    <h3 class="text-xl font-bold text-white mb-4">The Substrate Map (Visualizer)</h3>
+                    <div class="flex-grow flex items-center justify-center">
+                        <div class="chart-container">
+                            <canvas id="dnaChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 grid grid-cols-2 gap-4 text-xs text-gray-500 font-mono text-center">
+                        <div>← Red DEX (Bearish Wind)</div>
+                        <div>Green DEX (Bullish Wind) →</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reference Table -->
+            <div class="mt-8 glass-panel p-6 rounded-xl">
+                <h3 class="text-lg font-bold text-white mb-4">Atmospheric Intensity Tags</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+                    <div class="p-3 bg-gray-800 rounded border border-neon-green text-green-400">
+                        <span class="font-bold">5: HURRICANE</span><br>> +400M DEX
+                    </div>
+                    <div class="p-3 bg-gray-800 rounded border border-green-700 text-green-600">
+                        <span class="font-bold">4: GALE</span><br>+200M to +400M
+                    </div>
+                    <div class="p-3 bg-gray-800 rounded border border-gray-600 text-gray-400">
+                        <span class="font-bold">3: BREEZE</span><br>+50M to +200M
+                    </div>
+                    <div class="p-3 bg-gray-800 rounded border border-gray-700 text-gray-500">
+                        <span class="font-bold">2: DEAD AIR</span><br>-15M to +15M
+                    </div>
+                    <div class="p-3 bg-gray-800 rounded border border-red-900 text-red-800">
+                        <span class="font-bold">1: DEFLATE</span><br>-50M to -150M
+                    </div>
+                    <div class="p-3 bg-gray-800 rounded border border-neon-red text-red-500">
+                        <span class="font-bold">0: THE VOID</span><br>
+                        < -300M DEX </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: PLAYBOOK (MANIFESTATIONS) -->
+            <div id="playbook" class="tab-content hidden fade-in">
+                <h2 class="text-xl font-bold text-white mb-6">The Manifestation Deck</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1: Springboard -->
+                    <div
+                        class="glass-panel p-6 rounded-xl hover:border-neon-blue transition-colors cursor-pointer group">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-lg font-bold text-white group-hover:text-neon-blue">Springboard</h3>
+                            <i class="fa-solid fa-water text-gray-500 group-hover:text-neon-blue"></i>
+                        </div>
+                        <div class="text-sm text-gray-400 mb-4">Structural bounce off a GEX Wall or HVL in a
+                            mixed/negative regime.</div>
+                        <div class="space-y-2 text-xs font-mono">
+                            <div class="flex justify-between"><span class="text-gray-500">DNA:</span> <span
+                                    class="text-purple-400">Kraken (D:R | G:G)</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Trigger:</span> <span
+                                    class="text-white">Reclaim 10 EMA</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Size:</span> <span
+                                    class="text-neon-green">$700 Ant</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Holy Grail -->
+                    <div
+                        class="glass-panel p-6 rounded-xl hover:border-neon-green transition-colors cursor-pointer group">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-lg font-bold text-white group-hover:text-neon-green">Holy Grail</h3>
+                            <i class="fa-solid fa-rocket text-gray-500 group-hover:text-neon-green"></i>
+                        </div>
+                        <div class="text-sm text-gray-400 mb-4">Vacuum squeeze above a Call Wall in Negative Gamma.
+                            Violent acceleration.</div>
+                        <div class="space-y-2 text-xs font-mono">
+                            <div class="flex justify-between"><span class="text-gray-500">DNA:</span> <span
+                                    class="text-neon-amber">Titan (D:G | G:R)</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Trigger:</span> <span
+                                    class="text-white">Purple rVOL Breakout</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Size:</span> <span
+                                    class="text-neon-green">$1,000 Full Ant</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Abyss Breach -->
+                    <div
+                        class="glass-panel p-6 rounded-xl hover:border-neon-red transition-colors cursor-pointer group">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-lg font-bold text-white group-hover:text-neon-red">Abyss Breach</h3>
+                            <i class="fa-solid fa-arrow-trend-down text-gray-500 group-hover:text-neon-red"></i>
+                        </div>
+                        <div class="text-sm text-gray-400 mb-4">Fracture of a brittle floor (Put Support) in Negative
+                            Gamma.</div>
+                        <div class="space-y-2 text-xs font-mono">
+                            <div class="flex justify-between"><span class="text-gray-500">DNA:</span> <span
+                                    class="text-neon-red">Void (D:R | G:R)</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Trigger:</span> <span
+                                    class="text-white">Close < Support</span>
+                            </div>
+                            <div class="flex justify-between"><span class="text-gray-500">Size:</span> <span
+                                    class="text-neon-green">$700 Ant</span></div>
+                        </div>
+                    </div>
+                    <!-- Card 4: Honey Badger -->
+                    <div
+                        class="glass-panel p-6 rounded-xl hover:border-neon-green transition-colors cursor-pointer group">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-lg font-bold text-white group-hover:text-neon-green">Honey Badger</h3>
+                            <i class="fa-solid fa-shield-dog text-gray-500 group-hover:text-neon-green"></i>
+                        </div>
+                        <div class="text-sm text-gray-400 mb-4">Unrelenting grind through resistance. Supported by
+                            Dealer Hedging.</div>
+                        <div class="space-y-2 text-xs font-mono">
+                            <div class="flex justify-between"><span class="text-gray-500">DNA:</span> <span
+                                    class="text-neon-green">Phoenix (D:G | G:G)</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Trigger:</span> <span
+                                    class="text-white">cTrans Reclaim</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Size:</span> <span
+                                    class="text-neon-green">$1,000 Full Ant</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: The Echo -->
+                    <div
+                        class="glass-panel p-6 rounded-xl hover:border-neon-blue transition-colors cursor-pointer group">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-lg font-bold text-white group-hover:text-neon-blue">The Echo</h3>
+                            <i class="fa-solid fa-wave-square text-gray-500 group-hover:text-neon-blue"></i>
+                        </div>
+                        <div class="text-sm text-gray-400 mb-4">Reaction at a Volume Profile wall (VAL/VAH). Low volume
+                            reversal.</div>
+                        <div class="space-y-2 text-xs font-mono">
+                            <div class="flex justify-between"><span class="text-gray-500">DNA:</span> <span
+                                    class="text-gray-400">Neutral/Mix</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Trigger:</span> <span
+                                    class="text-white">CVD Divergence</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Size:</span> <span
+                                    class="text-neon-green">$500 Half Ant</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Sentry Snap -->
+                    <div
+                        class="glass-panel p-6 rounded-xl hover:border-neon-amber transition-colors cursor-pointer group">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-lg font-bold text-white group-hover:text-neon-amber">Sentry Snap</h3>
+                            <i class="fa-solid fa-magnet text-gray-500 group-hover:text-neon-amber"></i>
+                        </div>
+                        <div class="text-sm text-gray-400 mb-4">Late day (2:30 PM) drift into a high-DEX magnet.</div>
+                        <div class="space-y-2 text-xs font-mono">
+                            <div class="flex justify-between"><span class="text-gray-500">DNA:</span> <span
+                                    class="text-neon-red">Void/Kraken</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Trigger:</span> <span
+                                    class="text-white">15m Wick Reject</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500">Size:</span> <span
+                                    class="text-neon-green">$300 Pebble</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: EXECUTION (THE FORGE) -->
+            <div id="execution" class="tab-content hidden fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Size Calculator -->
+                    <div class="glass-panel p-6 rounded-xl">
+                        <h3 class="text-lg font-bold text-white mb-4">Ant Sizing Calculator</h3>
+                        <div class="mb-4">
+                            <label class="block text-xs font-bold text-gray-400 mb-1">Current Account Balance</label>
+                            <input type="number" id="account-balance" value="81238.13"
+                                class="w-full bg-gray-800 text-white border border-gray-700 rounded p-2 focus:border-neon-green focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-3 bg-gray-800 rounded border border-gray-600">
+                                <div class="text-xs text-gray-400">Standard Ant</div>
+                                <div class="text-xl font-bold text-white" id="std-ant">$700</div>
+                            </div>
+                            <div class="p-3 bg-gray-800 rounded border border-neon-green">
+                                <div class="text-xs text-neon-green">Full Ant (A++)</div>
+                                <div class="text-xl font-bold text-white" id="full-ant">$1,000</div>
+                            </div>
+                            <div class="p-3 bg-gray-800 rounded border border-neon-amber">
+                                <div class="text-xs text-amber-400">Half Ant (Phoenix/Titan)</div>
+                                <div class="text-xl font-bold text-white" id="half-ant">$500</div>
+                            </div>
+                            <div class="p-3 bg-gray-800 rounded border border-neon-red">
+                                <div class="text-xs text-red-400">Pebble (Snap/Lotto)</div>
+                                <div class="text-xl font-bold text-white" id="pebble-ant">$200</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ghost Protocol Timer -->
+                    <div class="glass-panel p-6 rounded-xl">
+                        <h3 class="text-lg font-bold text-white mb-4">Ghost Protocol Watch</h3>
+                        <p class="text-sm text-gray-400 mb-4">Mandatory 15-minute observation after exit. Do not
+                            re-enter until timer clears or structural reclaim occurs.</p>
+                        <div class="text-center py-6">
+                            <div class="text-5xl font-mono text-neon-green mb-4" id="ghost-timer">15:00</div>
+                            <div class="flex justify-center space-x-4">
+                                <button onclick="startGhost()"
+                                    class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded border border-gray-600">Start
+                                    Watch</button>
+                                <button onclick="resetGhost()"
+                                    class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded border border-gray-600">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pre-Flight Checklist -->
+                <div class="mt-8 glass-panel p-6 rounded-xl">
+                    <h3 class="text-lg font-bold text-white mb-4">09:30 AM Pre-Flight Checklist</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox"
+                                class="form-checkbox h-5 w-5 text-neon-green bg-gray-800 border-gray-600 rounded">
+                            <span class="text-gray-300 text-sm">DNA & Regime identified for top 3 tickers.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox"
+                                class="form-checkbox h-5 w-5 text-neon-green bg-gray-800 border-gray-600 rounded">
+                            <span class="text-gray-300 text-sm">DEX Magnets (DM) marked on charts.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox"
+                                class="form-checkbox h-5 w-5 text-neon-green bg-gray-800 border-gray-600 rounded">
+                            <span class="text-gray-300 text-sm">Alerts set: [COMMAND] for Targets, [INTEL] for
+                                Setups.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox"
+                                class="form-checkbox h-5 w-5 text-neon-green bg-gray-800 border-gray-600 rounded">
+                            <span class="text-gray-300 text-sm">P&L Column Hidden.</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox"
+                                class="form-checkbox h-5 w-5 text-neon-green bg-gray-800 border-gray-600 rounded">
+                            <span class="text-gray-300 text-sm">Emotion Check: LOCKED CALM state engaged.</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+    </main>
+
+    <footer class="text-center text-gray-600 text-xs py-4 border-t border-gray-900">
+        <p>T.A.O. SYSTEM V1.0 | "Trust the Edge. Perform the Dharma."</p>
+    </footer>
+
+    <script>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('text-neon-green', 'border-b-2', 'border-neon-green');
+                el.classList.add('text-gray-400');
+            });
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-gray-400');
+            activeBtn.classList.add('text-neon-green');
+        }
+
+        // DNA Calculator Logic
+        let dnaChartInstance = null;
+
+        function calculateDNA() {
+            const dex = document.getElementById('dex-input').value;
+            const gex = document.getElementById('gex-input').value;
+            const intensity = parseInt(document.getElementById('dex-intensity').value) || 0;
+
+            const resultDiv = document.getElementById('dna-result');
+            const iconDiv = document.getElementById('dna-icon');
+            const nameDiv = document.getElementById('dna-name');
+            const descDiv = document.getElementById('dna-desc');
+            const cmdDiv = document.getElementById('dna-command');
+
+            let name, icon, desc, command, color;
+
+            // Logic matching the T.A.O. Manual
+            if (dex === 'green' && gex === 'green') {
+                name = "THE PHOENIX";
+                icon = "🐦";
+                desc = "Rising from the ashes. Structural Support + Bullish Wind.";
+                command = "HONEY BADGER / EXTENSION";
+                color = "#10b981";
+            } else if (dex === 'green' && gex === 'red') {
+                name = "THE TITAN";
+                icon = "🛡️";
+                desc = "Raw Power. Bullish Wind fighting Unstable Structure.";
+                command = "HOLY GRAIL / SQUEEZE";
+                color = "#f59e0b";
+            } else if (dex === 'red' && gex === 'green') {
+                name = "THE KRAKEN";
+                icon = "🐙";
+                desc = "The Drag. Bearish Wind pulling against Structural Support.";
+                command = "SPRINGBOARD / ECHO";
+                color = "#8b5cf6";
+            } else {
+                name = "THE VOID";
+                icon = "🌫️";
+                desc = "The Abyss. No wind, no structure. Gravity wins.";
+                command = "ABYSS BREACH / TRAPDOOR";
+                color = "#ef4444";
+            }
+
+            // Update Text UI
+            resultDiv.classList.remove('hidden');
+            resultDiv.style.borderColor = color;
+            iconDiv.innerHTML = icon;
+            nameDiv.innerHTML = name;
+            nameDiv.style.color = color;
+            descDiv.innerHTML = desc;
+            cmdDiv.innerHTML = command;
+            cmdDiv.style.color = color;
+
+            // Update Chart
+            updateChart(dex, gex, intensity, color, name);
+        }
+
+        function updateChart(dexType, gexType, intensity, color, label) {
+            const ctx = document.getElementById('dnaChart').getContext('2d');
+
+            // Map inputs to coordinates
+            let xVal = dexType === 'green' ? 1 : -1;
+            let yVal = gexType === 'green' ? 1 : -1;
+
+            // Add some jitter for visualization "vibration"
+            if (intensity > 0) {
+                xVal = xVal * (1 + (intensity / 1000));
+            }
+
+            if (dnaChartInstance) {
+                dnaChartInstance.destroy();
+            }
+
+            dnaChartInstance = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: label,
+                        data: [{ x: xVal, y: yVal }],
+                        backgroundColor: color,
+                        pointRadius: 15,
+                        pointHoverRadius: 20
+                    },
+                    {
+                        label: 'Quadrants',
+                        data: [
+                            { x: 0, y: 0 } // Center anchor
+                        ],
+                        backgroundColor: 'transparent',
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            min: -2, max: 2,
+                            grid: { color: '#333', lineWidth: 1 },
+                            title: { display: true, text: 'NET DEX (Fuel)', color: '#666' },
+                            ticks: { display: false }
+                        },
+                        y: {
+                            min: -2, max: 2,
+                            grid: { color: '#333', lineWidth: 1 },
+                            title: { display: true, text: 'NET GEX (Structure)', color: '#666' },
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        annotation: {
+                            // Can add annotations via plugin if needed, keeping simple for now
+                        }
+                    }
+                }
+            });
+        }
+
+        // Ticker Data Population
+        const tickers = [
+            { t: 'SPY', dna: 'D:G|G:G', arch: 'PHOENIX', regime: '+ Gamma', spot: '$684.42', gates: '$682 / $690', plan: 'Honey Badger to $690' },
+            { t: 'QQQ', dna: 'D:G|G:G', arch: 'PHOENIX', regime: '+ Gamma', spot: '$603.34', gates: '$601 / $608', plan: 'Extension to $608' },
+            { t: 'NVDA', dna: 'D:G|G:G', arch: 'DRAGON', regime: '+ Gamma', spot: '$188.59', gates: '$182 / $190', plan: 'Holy Grail Squeeze' },
+            { t: 'PLTR', dna: 'D:G|G:G', arch: 'SINGULARITY', regime: '+ Squeeze', spot: '$136.70', gates: '$135 / $145', plan: 'Ignition to $145' },
+            { t: 'AMD', dna: 'D:R|G:R', arch: 'VOID', regime: '- Gamma', spot: '$198.75', gates: '$207 / $187', plan: 'Abyss Breach to $187.5' },
+            { t: 'TSLA', dna: 'D:G|G:R', arch: 'TITAN', regime: '- Drift', spot: '$412.01', gates: '$407 / $420', plan: 'Snap Watch' },
+        ];
+
+        function loadTickers() {
+            const tbody = document.getElementById('ticker-table-body');
+            let html = '';
+            tickers.forEach(item => {
+                let colorClass = 'text-gray-300';
+                if (item.arch === 'PHOENIX') colorClass = 'text-neon-green';
+                if (item.arch === 'DRAGON') colorClass = 'text-neon-green font-bold';
+                if (item.arch === 'VOID') colorClass = 'text-neon-red';
+                if (item.arch === 'TITAN') colorClass = 'text-neon-amber';
+                if (item.arch === 'SINGULARITY') colorClass = 'text-neon-blue';
+
+                html += `<tr class="hover:bg-gray-800 transition-colors">
+                    <td class="px-6 py-4 font-bold text-white">${item.t}</td>
+                    <td class="px-6 py-4">${item.dna}</td>
+                    <td class="px-6 py-4 ${colorClass}">${item.arch}</td>
+                    <td class="px-6 py-4">${item.regime}</td>
+                    <td class="px-6 py-4">${item.spot}</td>
+                    <td class="px-6 py-4 text-gray-400">${item.gates}</td>
+                    <td class="px-6 py-4 text-white">${item.plan}</td>
+                </tr>`;
+            });
+            tbody.innerHTML = html;
+        }
+
+        // Ghost Timer Logic
+        let timerInterval;
+        function startGhost() {
+            let timeLeft = 15 * 60; // 15 minutes
+            const display = document.getElementById('ghost-timer');
+            clearInterval(timerInterval);
+
+            timerInterval = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+                seconds = seconds < 10 ? '0' + seconds : seconds;
+                display.innerHTML = `${minutes}:${seconds}`;
+
+                if (timeLeft === 0) {
+                    clearInterval(timerInterval);
+                    display.innerHTML = "WATCH CLEAR";
+                    display.classList.remove('text-neon-green');
+                    display.classList.add('text-white');
+                }
+                timeLeft--;
+            }, 1000);
+        }
+        function resetGhost() {
+            clearInterval(timerInterval);
+            document.getElementById('ghost-timer').innerHTML = "15:00";
+        }
+
+        // Live Clock
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleTimeString();
+        }, 1000);
+
+        // Init
+        window.onload = function () {
+            loadTickers();
+            calculateDNA(); // Init empty chart
+        };
+
+    </script>
+</body>
+
+</html>
