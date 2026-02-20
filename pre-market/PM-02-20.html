@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.A.O. Market Sentry Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap');
+
+        :root {
+            --neon-green: #00ff41;
+            --neon-blue: #00f7ff;
+            --neon-red: #ff003c;
+            --neon-amber: #ffb700;
+            --void-black: #0a0a0a;
+            --glass-bg: rgba(20, 20, 20, 0.9);
+        }
+
+        body {
+            background-color: var(--void-black);
+            color: #d1d5db;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        .neon-border-green {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+
+        .neon-border-blue {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.2);
+        }
+
+        .neon-border-red {
+            border-color: var(--neon-red);
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="p-4 md:p-8">
+
+    <!-- 
+PLAN NARRATIVE & STRUCTURE:
+1. Header: High-level account and market status summary.
+2. Section 1: Macro Atmosphere. Intro paragraph explaining the 8:30 AM GDP/PCE data and 10:00 AM Tariff ruling impact. Visual: Timeline of event volatility.
+3. Section 2: Substrate DNA Analysis. Intro paragraph on DEX/GEX interplay. Visuals: DNA distribution (Donut) and Ticker DEX Comparison (Bar).
+4. Section 3: The Ignition List. Intro paragraph on current architectural setups (GOOGL, SNOW, MSTR). Visual: Risk/Reward Scatter Plot.
+5. Section 4: Execution Guardrails. Intro on the 10-Day Adherence Siege. Visual: Process flow diagram (HTML/Tailwind) for the Ghost Protocol.
+-->
+
+    <!-- 
+VISUALIZATION CHOICES & JUSTIFICATION:
+- KPI Cards: Inform (Big Numbers). Used for Account Balance, Daily Target, and Risk.
+- Donut Chart: Inform (Composition). Shows DNA Archetype distribution among top 10 tickers. Library: Chart.js. NO SVG.
+- Bar Chart: Compare (Ranking). Displays 1D DEX Intensity for active setups. Library: Chart.js. NO SVG.
+- Scatter Plot: Relationships (Correlation). Visualizes the Risk/Reward of the "Ignition List". Library: Chart.js. NO SVG.
+- Timeline/Process Flow: Organize (Process). Uses structured HTML/Tailwind to map out the execution window. NO SVG, NO MERMAID JS.
+-->
+
+    <!--palette: Brilliant Cyber (High contrast Neon Green, Blue, Red, Amber on Black)-->
+
+    <!-- HEADER / KPI -->
+    <header class="max-w-7xl mx-auto mb-12">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <h1 class="text-3xl font-bold text-white tracking-tighter uppercase mb-2">T.A.O. Sentry <span
+                        class="text-[var(--neon-green)]">Command</span></h1>
+                <p class="text-sm text-gray-400 font-mono">FEBRUARY 20, 2026 | DAY 02 ADHERENCE SIEGE</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full md:w-auto">
+                <div class="glass-card p-4 rounded-xl border-l-4 neon-border-green">
+                    <div class="text-[10px] uppercase font-bold text-gray-500">Account</div>
+                    <div class="text-xl font-bold text-white font-mono">$81,238.13</div>
+                </div>
+                <div class="glass-card p-4 rounded-xl border-l-4 neon-border-blue">
+                    <div class="text-[10px] uppercase font-bold text-gray-500">Daily Target</div>
+                    <div class="text-xl font-bold text-white font-mono">$1,212.00</div>
+                </div>
+                <div class="glass-card p-4 rounded-xl border-l-4 neon-border-red">
+                    <div class="text-[10px] uppercase font-bold text-gray-500">Tuition Cap</div>
+                    <div class="text-xl font-bold text-white font-mono">$300.00</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto space-y-12">
+
+        <!-- SECTION 1: MACRO ATMOSPHERE -->
+        <section class="glass-card p-8 rounded-3xl">
+            <h2 class="text-2xl font-bold text-white mb-4">Macro Atmospheric Conditions</h2>
+            <p class="text-gray-400 leading-relaxed mb-8">
+                The session opens under a high-intensity volatility cluster. GDP and PCE data at 8:30 AM ET will
+                determine the morning "Wind" (DEX), while the 10:00 AM ET Supreme Court Tariff Ruling represents a
+                potential structural shock. The T.A.O. system dictates a 15-minute "News Filter" to ensure the physics
+                reclaim their levels before any execution.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-black/40 p-6 rounded-2xl border border-gray-800 text-center">
+                    <div class="text-[var(--neon-blue)] font-bold text-lg mb-1">08:30 AM</div>
+                    <div class="text-xs uppercase text-gray-500 font-bold">GDP / PCE Data</div>
+                    <div class="mt-4 text-sm">Determines Wind Direction</div>
+                </div>
+                <div class="bg-black/40 p-6 rounded-2xl border border-gray-800 text-center">
+                    <div class="text-[var(--neon-amber)] font-bold text-lg mb-1">10:00 AM</div>
+                    <div class="text-xs uppercase text-gray-500 font-bold">Tariff Ruling</div>
+                    <div class="mt-4 text-sm">Structural Shock Potential</div>
+                </div>
+                <div
+                    class="bg-black/40 p-6 rounded-2xl border border-gray-800 text-center border-l-4 neon-border-green">
+                    <div class="text-[var(--neon-green)] font-bold text-lg mb-1">10:15 AM</div>
+                    <div class="text-xs uppercase text-gray-500 font-bold">The Breach Gate</div>
+                    <div class="mt-4 text-sm">Authorized Execution Start</div>
+                </div>
+                <div class="bg-black/40 p-6 rounded-2xl border border-gray-800 text-center">
+                    <div class="text-[var(--neon-red)] font-bold text-lg mb-1">11:30 AM</div>
+                    <div class="text-xs uppercase text-gray-500 font-bold">The Hard Cut</div>
+                    <div class="mt-4 text-sm">Mandatory Zero-Risk Shift</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: DNA DISTRIBUTION -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <section class="glass-card p-8 rounded-3xl flex flex-col">
+                <h2 class="text-xl font-bold text-white mb-4">DNA Substrate Composition</h2>
+                <p class="text-sm text-gray-400 mb-8">
+                    Analysis of the Top 10 Tickers reveals a divergent market. While Indices remain in the "Void," Tech
+                    Dragons are emerging as outliers, presenting high-velocity long opportunities.
+                </p>
+                <div class="chart-container flex-grow">
+                    <canvas id="dnaDonutChart"></canvas>
+                </div>
+                <div class="mt-6 text-xs text-gray-500 italic">
+                    Each segment represents the percentage of tracked assets currently in that structural regime.
+                </div>
+            </section>
+
+            <section class="glass-card p-8 rounded-3xl flex flex-col">
+                <h2 class="text-xl font-bold text-white mb-4">Wind Intensity (DEX Delta)</h2>
+                <p class="text-sm text-gray-400 mb-8">
+                    Comparison of 1D Net DEX changes. Positive values (Green) indicate institutional accumulation fuel,
+                    while negative values (Red) indicate the weight of the Void.
+                </p>
+                <div class="chart-container flex-grow">
+                    <canvas id="intensityBarChart"></canvas>
+                </div>
+                <div class="mt-6 text-xs text-gray-500 italic text-right">
+                    Values shown in millions ($M).
+                </div>
+            </section>
+        </div>
+
+        <!-- SECTION 3: IGNITION LIST -->
+        <section class="glass-card p-8 rounded-3xl">
+            <h2 class="text-2xl font-bold text-white mb-4">The Ignition List: Risk vs Reward</h2>
+            <p class="text-gray-400 leading-relaxed mb-8">
+                The T.A.O. Sentry has isolated three A-Game setups for Day 02. GOOGL's $305 Breach, MSTR's $130 Dragon
+                Squeeze, and SNOW's $187.50 Giant Reclaim. These represent the highest structural asymmetry available in
+                the current regime.
+            </p>
+            <div class="chart-container h-96">
+                <canvas id="riskRewardScatter"></canvas>
+            </div>
+        </section>
+
+        <!-- SECTION 4: GHOST PROTOCOL -->
+        <section class="glass-card p-8 rounded-3xl">
+            <h2 class="text-2xl font-bold text-white mb-8">Ghost Protocol Execution Flow</h2>
+            <div class="relative">
+                <!-- Flow Diagram (HTML/Tailwind) -->
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-4 px-4">
+
+                    <div class="flex flex-col items-center text-center max-w-[150px]">
+                        <div
+                            class="w-12 h-12 rounded-full border-2 border-[var(--neon-green)] flex items-center justify-center font-bold text-white mb-2">
+                            1</div>
+                        <div class="text-[10px] font-bold uppercase text-[var(--neon-green)] mb-1">Detection</div>
+                        <div class="text-xs text-gray-400">Wait for 15-min Body Close above Gate.</div>
+                    </div>
+
+                    <div class="hidden md:block h-px w-12 bg-gray-800"></div>
+
+                    <div class="flex flex-col items-center text-center max-w-[150px]">
+                        <div
+                            class="w-12 h-12 rounded-full border-2 border-[var(--neon-green)] flex items-center justify-center font-bold text-white mb-2">
+                            2</div>
+                        <div class="text-[10px] font-bold uppercase text-[var(--neon-green)] mb-1">Entry</div>
+                        <div class="text-xs text-gray-400">Full Ant Size ($1,000) execution.</div>
+                    </div>
+
+                    <div class="hidden md:block h-px w-12 bg-gray-800"></div>
+
+                    <div class="flex flex-col items-center text-center max-w-[150px]">
+                        <div
+                            class="w-12 h-12 rounded-full border-2 border-[var(--neon-blue)] flex items-center justify-center font-bold text-white mb-2">
+                            3</div>
+                        <div class="text-[10px] font-bold uppercase text-[var(--neon-blue)] mb-1">The Shield</div>
+                        <div class="text-xs text-gray-400">At +$150, activate Breakeven Stop.</div>
+                    </div>
+
+                    <div class="hidden md:block h-px w-12 bg-gray-800"></div>
+
+                    <div class="flex flex-col items-center text-center max-w-[150px]">
+                        <div
+                            class="w-12 h-12 rounded-full border-2 border-white flex items-center justify-center font-bold text-white mb-2">
+                            4</div>
+                        <div class="text-[10px] font-bold uppercase text-white mb-1">Ghost Phase</div>
+                        <div class="text-xs text-gray-400">Minimize Browser. Walk away.</div>
+                    </div>
+
+                    <div class="hidden md:block h-px w-12 bg-gray-800"></div>
+
+                    <div class="flex flex-col items-center text-center max-w-[150px]">
+                        <div
+                            class="w-12 h-12 rounded-full border-2 border-[var(--neon-amber)] flex items-center justify-center font-bold text-white mb-2">
+                            5</div>
+                        <div class="text-[10px] font-bold uppercase text-[var(--neon-amber)] mb-1">The Magnet</div>
+                        <div class="text-xs text-gray-400">Automatic Sell at Target Strike.</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer
+        class="max-w-7xl mx-auto mt-12 mb-20 text-center font-mono text-[10px] text-gray-600 uppercase tracking-[0.2em]">
+        End of Line | T.A.O. System V1.1 | No SVG | No Mermaid JS
+    </footer>
+
+    <script>
+        window.onload = function () {
+
+            // --- TOOLTIP CONFIG ---
+            const taoTooltipConfig = {
+                callbacks: {
+                    title: function (tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        } else {
+                            return label;
+                        }
+                    }
+                }
+            };
+
+            // --- LABEL WRAPPING UTILITY ---
+            function wrapLabel(label) {
+                if (label.length <= 16) return label;
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = word + ' ';
+                    } else {
+                        currentLine += word + ' ';
+                    }
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+
+            // --- DONUT CHART (DNA Composition) ---
+            const dnaCtx = document.getElementById('dnaDonutChart').getContext('2d');
+            new Chart(dnaCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['The Void Abyss', 'Tech Dragons', 'Phoenix Recovery', 'Kraken Churn', 'Titan Breakout'],
+                    datasets: [{
+                        data: [40, 30, 15, 10, 5],
+                        backgroundColor: ['#ff003c', '#00ff41', '#00f7ff', '#8b5cf6', '#f59e0b'],
+                        borderWidth: 0,
+                        hoverOffset: 20
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#888', font: { family: 'JetBrains Mono', size: 10 }, usePointStyle: true }
+                        },
+                        tooltip: taoTooltipConfig
+                    }
+                }
+            });
+
+            // --- BAR CHART (Wind Intensity) ---
+            // Labels wrapped per 16-char requirement
+            const barLabels = [
+                'Alphabet Phoenix Breach',
+                'MicroStrategy Dragon',
+                'Snowflake Giant Wake',
+                'Tesla False Dragon',
+                'NVIDIA Earnings Magnet'
+            ].map(wrapLabel);
+
+            const barCtx = document.getElementById('intensityBarChart').getContext('2d');
+            new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: barLabels,
+                    datasets: [{
+                        label: 'Net DEX Delta ($M)',
+                        data: [754, 420, 157, -285, 1870],
+                        backgroundColor: function (context) {
+                            const val = context.dataset.data[context.dataIndex];
+                            return val > 0 ? '#00ff41' : '#ff003c';
+                        },
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { grid: { color: '#222' }, ticks: { color: '#555', font: { size: 9 } } },
+                        y: { grid: { display: false }, ticks: { color: '#aaa', font: { family: 'JetBrains Mono', size: 9 } } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: taoTooltipConfig
+                    }
+                }
+            });
+
+            // --- SCATTER PLOT (Risk/Reward) ---
+            const scatterCtx = document.getElementById('riskRewardScatter').getContext('2d');
+            new Chart(scatterCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'GOOGL ($305 Breach)',
+                            data: [{ x: 300, y: 5000 }], // Risk $300 (Stop) vs $5000 (Target)
+                            backgroundColor: '#00f7ff',
+                            pointRadius: 12
+                        },
+                        {
+                            label: 'MSTR ($130 Dragon)',
+                            data: [{ x: 400, y: 7500 }],
+                            backgroundColor: '#00ff41',
+                            pointRadius: 15
+                        },
+                        {
+                            label: 'SNOW ($187.5 Giant)',
+                            data: [{ x: 200, y: 4500 }],
+                            backgroundColor: '#ffb700',
+                            pointRadius: 10
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Max Risk per Ant ($)', color: '#666' },
+                            grid: { color: '#222' }, ticks: { color: '#555' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Potential Forge Profit ($)', color: '#666' },
+                            grid: { color: '#222' }, ticks: { color: '#555' }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#aaa' } },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    return `Risk: $${context.parsed.x} | Reward: $${context.parsed.y}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+
+    <!-- 
+CONFIRMATION:
+- Mermaid JS was NOT used. (Flow diagram implemented with Tailwind CSS).
+- SVG was NOT used. (Charts rendered on Canvas; Icons are Unicode).
+- Single-page HTML application confirmed.
+-->
+
+</body>
+
+</html>
